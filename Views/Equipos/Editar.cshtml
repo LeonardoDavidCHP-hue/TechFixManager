@@ -1,0 +1,49 @@
+﻿@model TechFixManager.Models.Equipo
+
+@{
+    ViewData["Title"] = "Editar Equipo";
+}
+
+<h2>Editar Equipo</h2>
+
+<form asp-action="Editar" method="post">
+
+    <input type="hidden" asp-for="IdEquipo" />
+
+    <div class="mb-3">
+        <label asp-for="Tipo"></label>
+        <input asp-for="Tipo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Marca"></label>
+        <input asp-for="Marca" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Modelo"></label>
+        <input asp-for="Modelo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Serie"></label>
+        <input asp-for="Serie" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Cliente</label>
+        <select asp-for="IdCliente"
+                asp-items="ViewBag.Clientes"
+                class="form-control">
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Guardar Cambios
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>

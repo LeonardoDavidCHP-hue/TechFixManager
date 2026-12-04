@@ -1,0 +1,162 @@
+﻿@model TechFixManager.Models.Reparacion
+
+@{
+    ViewData["Title"] = "Nueva Reparación";
+}
+
+<h2>Registrar Reparación</h2>
+
+<form asp-action="Crear" method="post">
+
+    <div class="mb-3">
+        <label>Equipo</label>
+        <select asp-for="IdEquipo"
+                asp-items="ViewBag.Equipos"
+                class="form-control"
+                id="IdEquipo">
+            <option value="">Seleccione un equipo</option>
+        </select>
+    </div>
+
+    <!-- ORDEN DE SERVICIO -->
+    <div class="mb-3">
+        <label>Orden de Servicio</label>
+
+        <select asp-for="IdOrdenServicio"
+                class="form-control"
+                id="IdOrdenServicio">
+            <option value="">Seleccione un equipo primero</option>
+        </select>
+
+        <small id="mensajeOrden" class="text-muted">
+            Al seleccionar un equipo se buscará su última orden activa.
+        </small>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Problema"></label>
+        <input asp-for="Problema"
+               class="form-control"
+               id="Problema" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Diagnostico"></label>
+        <input asp-for="Diagnostico"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Estado"></label>
+        <select asp-for="Estado" class="form-control">
+            <option>Recibido</option>
+            <option>En Reparación</option>
+            <option>Reparado</option>
+            <option>Entregado</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Costo"></label>
+        <input asp-for="Costo"
+               type="number"
+               step="0.01"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FechaIngreso">Fecha de Ingreso</label>
+        <input asp-for="FechaIngreso"
+               type="date"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FechaEntrega">Fecha de Entrega (Opcional)</label>
+        <input asp-for="FechaEntrega"
+               type="date"
+               class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Guardar Reparación
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+
+</form>
+
+<script>
+    document.getElementById("IdEquipo").addEventListener("change", function() {
+
+        const idEquipo = this.value;
+
+        const ordenSelect = document.getElementById("IdOrdenServicio");
+        const problemaInput = document.getElementById("Problema");
+        const mensaje = document.getElementById("mensajeOrden");
+
+        // Limpiar los datos anteriores
+        ordenSelect.innerHTML = "";
+        problemaInput.value = "";
+
+        if (!idEquipo) {
+            ordenSelect.innerHTML =
+                '<option value="">Seleccione un equipo primero</option>';
+
+            mensaje.textContent =
+                "Al seleccionar un equipo se buscará su última orden activa.";
+
+            return;
+        }
+
+        mensaje.textContent = "Buscando última orden de servicio...";
+
+        fetch(`/Reparaciones/ObtenerUltimaOrden?idEquipo=${idEquipo}`)
+            .then(response => response.json())
+            .then(data => {
+
+                if (data == null) {
+
+                    ordenSelect.innerHTML =
+                        '<option value="">No hay órdenes activas</option>';
+
+                    mensaje.textContent =
+                        "Este equipo no tiene una orden de servicio activa.";
+
+                    return;
+                }
+
+                // Agregar la orden encontrada
+                const option = document.createElement("option");
+
+                option.value = data.idOrdenServicio;
+
+                option.textContent =
+                    "Orden #" + data.idOrdenServicio +
+                    " - " + data.estado;
+
+                option.selected = true;
+
+                ordenSelect.appendChild(option);
+
+                // Cargar automáticamente el problema reportado
+                problemaInput.value = data.problemaReportado;
+
+                mensaje.textContent =
+                    "Orden #" + data.idOrdenServicio +
+                    " encontrada. Problema cargado automáticamente.";
+            })
+            .catch(error => {
+
+                console.error(error);
+
+                ordenSelect.innerHTML =
+                    '<option value="">Error al buscar la orden</option>';
+
+                mensaje.textContent =
+                    "No se pudo consultar la orden de servicio.";
+            });
+    });
+</script>

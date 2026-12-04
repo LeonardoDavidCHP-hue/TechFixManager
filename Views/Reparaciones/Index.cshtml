@@ -1,0 +1,82 @@
+﻿@model IEnumerable<TechFixManager.Models.Reparacion>
+
+@{
+    ViewData["Title"] = "Reparaciones";
+}
+
+<div class="container mt-4">
+    <h1>Gestión de Reparaciones</h1>
+
+    <div class="mb-3">
+        <a asp-action="Crear" class="btn btn-primary">
+            + Nueva Reparación
+        </a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+            Volver al Inicio
+        </a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Orden</th>
+                <th>Equipo</th>
+                <th>Problema</th>
+                <th>Diagnóstico</th>
+                <th>Estado</th>
+                <th>Costo</th>
+                <th>Fecha Ingreso</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var reparacion in Model)
+            {
+                <tr>
+                    <td>@reparacion.IdReparacion</td>
+
+                    <td>
+                        @(reparacion.IdOrdenServicio.HasValue
+                            ? "Orden #" + reparacion.IdOrdenServicio
+                            : "Sin orden")
+                    </td>
+
+                    <td>
+                        @reparacion.Equipo?.Marca @reparacion.Equipo?.Modelo
+                    </td>
+
+                    <td>@reparacion.Problema</td>
+
+                    <td>@reparacion.Diagnostico</td>
+
+                    <td>@reparacion.Estado</td>
+
+                    <td>S/ @reparacion.Costo</td>
+
+                    <td>@reparacion.FechaIngreso.ToShortDateString()</td>
+
+                    <td>
+                        <a asp-action="Editar"
+                           asp-route-id="@reparacion.IdReparacion"
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+
+                        <a asp-action="Eliminar"
+                           asp-route-id="@reparacion.IdReparacion"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Desea eliminar esta reparación?')">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

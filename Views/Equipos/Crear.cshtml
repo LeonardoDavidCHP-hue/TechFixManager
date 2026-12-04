@@ -1,0 +1,48 @@
+﻿@model TechFixManager.Models.Equipo
+
+@{
+    ViewData["Title"] = "Nuevo Equipo";
+}
+
+<h2>Registrar Equipo</h2>
+
+<form asp-action="Crear" method="post">
+
+    <div class="mb-3">
+        <label asp-for="Tipo"></label>
+        <input asp-for="Tipo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Marca"></label>
+        <input asp-for="Marca" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Modelo"></label>
+        <input asp-for="Modelo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Serie"></label>
+        <input asp-for="Serie" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Cliente</label>
+        <select asp-for="IdCliente"
+                asp-items="ViewBag.Clientes"
+                class="form-control">
+            <option value="">Seleccione un cliente</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Guardar Equipo
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+
+</form>

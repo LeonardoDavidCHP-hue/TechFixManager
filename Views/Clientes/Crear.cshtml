@@ -1,0 +1,44 @@
+﻿@model TechFixManager.Models.Cliente
+
+@{
+    ViewData["Title"] = "Nuevo Cliente";
+}
+
+<h2>Registrar Cliente</h2>
+
+<form asp-action="Crear" method="post">
+
+    <div class="mb-3">
+        <label>Nombres:</label>
+        <input asp-for="Nombres" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Apellidos:</label>
+        <input asp-for="Apellidos" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Teléfono:</label>
+        <input asp-for="Telefono" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Correo:</label>
+        <input asp-for="Correo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Dirección:</label>
+        <input asp-for="Direccion" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Guardar Cliente
+    </button>
+
+    <a asp-controller="Clientes" asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+
+</form>
