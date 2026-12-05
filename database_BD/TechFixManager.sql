@@ -69,9 +69,10 @@ GO
 -- 1. Usuarios
 INSERT INTO Usuarios (Nombre, Correo, Password, Rol)
 VALUES
-    ('Admin Taller', 'admin@gmail.com', 'Admin123', 'Admin'),
-    ('Tulio triviño', 'tulio@gmail.com', 'Tec456', 'Tecnico'),
-    ('Juan Carlos Bodoque', 'tormentachina@gmail.com', 'Recep789', 'Recepcion');
+    ('Admin Taller', 'admin@gmail.com', 'Admin123', 'Administrador'),
+    ('Tulio Triviño', 'tulio@gmail.com', 'Tec456', 'Tecnico'),
+    ('Juan Carlos Bodoque', 'tormentachina@gmail.com', 'Tec789', 'Tecnico');
+GO
 GO
 
 -- 2. Clientes
@@ -79,7 +80,7 @@ INSERT INTO Clientes (Nombres, Apellidos, Telefono, Correo, Direccion)
 VALUES
     ('Diego Alonso', 'Rojas Paredes', '987654321', 'diego@gmail.com', 'Av. Universitaria 4520, Los Olivos'),
     ('Lucia Fernanda', 'Huaman Torres', '945123789', 'lucia@gmail.com', 'Jr. Zepita 310, Breña');
-GO
+
 
 -- 3. Equipos 
 INSERT INTO Equipos (IdCliente, Tipo, Marca, Modelo, Serie)
@@ -87,7 +88,7 @@ VALUES
     (1, 'Laptop', 'Lenovo', 'ThinkPad E14', 'PF3ABC12'),
     (1, 'PC Escritorio', 'ASUS', 'Prime B550M', 'SN-ASUS-9981'),
     (2, 'Laptop', 'HP', 'Pavilion 15', '5CD210X4K9');
-GO
+
 
 -- 4. Ordenes de Servicio 
 INSERT INTO OrdenesServicio (IdEquipo, FechaRecepcion, ProblemaReportado, Estado, Prioridad, Observaciones)
@@ -95,7 +96,7 @@ VALUES
     (1, '2026-12-04 09:30:00', 'No enciende y parpadea el LED de carga', 'En revision', 'Alta', 'Incluye cargador original'),
     (2, '2026-12-04 10:15:00', 'Sistema muy lento y reinicios inesperados', 'Pendiente', 'Media', 'Solicita respaldo de archivos'),
     (3, '2026-12-04 11:00:00', 'Pantalla con lineas verticales al mover la bisagra', 'En reparacion', 'Media', 'Sin rayones en carcasa');
-GO
+
 
 -- 5. Reparaciones
 INSERT INTO Reparaciones (IdOrdenServicio, IdEquipo, Problema, Diagnostico, Estado, Costo, FechaIngreso, FechaEntrega)
@@ -103,4 +104,3 @@ VALUES
     (1, 1, 'No enciende al presionar power', 'Corto en etapa de alimentacion de placa', 'En proceso', 120.00, '2026-12-04', NULL),
     (2, 2, 'Lentitud extrema y pantallazos', 'Disco con sectores dañados y exceso de polvo', 'Diagnostico', 85.00, '2026-12-04', NULL),
     (3, 3, 'Falla de video en pantalla', 'Cable flex desgastado por apertura', 'Finalizado', 95.00, '2026-12-03', '2026-12-04');
-GO

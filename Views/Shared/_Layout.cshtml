@@ -51,11 +51,14 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
-    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
-    <df-messenger intent="WELCOME"
-                  chat-title="TechFixBot"
-                  agent-id="400738df-b45d-4840-abf1-ff341b32507c"
-                  language-code="es"></df-messenger>
+    @if (logueado)
+    {
+        <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+        <df-messenger intent="WELCOME"
+                      chat-title="TechFixBot"
+                      agent-id="400738df-b45d-4840-abf1-ff341b32507c"
+                      language-code="es"></df-messenger>
+    }
 </body>
 
 </html>
