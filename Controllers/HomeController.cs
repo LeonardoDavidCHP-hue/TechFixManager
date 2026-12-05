@@ -1,11 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using TechFixManager.Filters;
 using TechFixManager.Models;
 
 namespace TechFixManager.Controllers
 {
     public class HomeController : Controller
     {
+        [AutorizarRol]
         public IActionResult Index()
         {
             return View();

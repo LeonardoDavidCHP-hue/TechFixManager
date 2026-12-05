@@ -1,5 +1,7 @@
-﻿@{
+﻿@using TechFixManager.Models
+@{
     ViewData["Title"] = "TechFix Manager";
+    bool esAdmin = Context.Session.GetString("rol") == Roles.Administrador;
 }
 
 <div class="text-center mt-5">
@@ -8,75 +10,54 @@
 
     <hr />
 
-    <div class="row mt-5">
+    <div class="row mt-5 justify-content-center">
 
-        <!-- CLIENTES -->
-        <div class="col-md-3">
-            <div class="card shadow h-100">
-                <div class="card-body d-flex flex-column">
-                    <h3>👤 Clientes</h3>
-                    <p>Administrar clientes registrados.</p>
-
-                    <div class="mt-auto">
-                        <a asp-controller="Clientes"
-                           asp-action="Index"
-                           class="btn btn-primary">
-                            Ir a Clientes
-                        </a>
+        @if (esAdmin)
+        {
+            <div class="col-md-3">
+                <div class="card shadow h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h3>👤 Clientes</h3>
+                        <p>Administrar clientes registrados.</p>
+                        <div class="mt-auto">
+                            <a asp-controller="Clientes" asp-action="Index" class="btn btn-primary">Ir a Clientes</a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- EQUIPOS -->
-        <div class="col-md-3">
-            <div class="card shadow h-100">
-                <div class="card-body d-flex flex-column">
-                    <h3>💻 Equipos</h3>
-                    <p>Administrar equipos registrados.</p>
-
-                    <div class="mt-auto">
-                        <a asp-controller="Equipos"
-                           asp-action="Index"
-                           class="btn btn-success">
-                            Ir a Equipos
-                        </a>
+            <div class="col-md-3">
+                <div class="card shadow h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h3>💻 Equipos</h3>
+                        <p>Administrar equipos registrados.</p>
+                        <div class="mt-auto">
+                            <a asp-controller="Equipos" asp-action="Index" class="btn btn-success">Ir a Equipos</a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        }
 
-        <!-- ORDENES DE SERVICIO -->
         <div class="col-md-3">
             <div class="card shadow h-100">
                 <div class="card-body d-flex flex-column">
                     <h3 style="font-size: 1.65rem;">📋 Órdenes de Servicio</h3>
                     <p>Registrar y gestionar el ingreso de equipos al servicio técnico.</p>
-
                     <div class="mt-auto">
-                        <a asp-controller="OrdenesServicios"
-                           asp-action="Index"
-                           class="btn btn-warning">
-                            Ir a Órdenes
-                        </a>
+                        <a asp-controller="OrdenesServicios" asp-action="Index" class="btn btn-warning">Ir a Órdenes</a>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- REPARACIONES -->
         <div class="col-md-3">
             <div class="card shadow h-100">
                 <div class="card-body d-flex flex-column">
                     <h3>🔧 Reparaciones</h3>
                     <p>Gestionar diagnóstico, reparación, costos y estado.</p>
-
                     <div class="mt-auto">
-                        <a asp-controller="Reparaciones"
-                           asp-action="Index"
-                           class="btn btn-danger">
-                            Ir a Reparaciones
-                        </a>
+                        <a asp-controller="Reparaciones" asp-action="Index" class="btn btn-danger">Ir a Reparaciones</a>
                     </div>
                 </div>
             </div>

@@ -1,5 +1,10 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@{
+    var rol = Context.Session.GetString("rol");
+    var nombreUsuario = Context.Session.GetString("usuario");
+    bool logueado = Context.Session.GetInt32("usuarioId") != null;
+}
+<!DOCTYPE html>
+<html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,6 +15,26 @@
     <link rel="stylesheet" href="~/TechFixManager.styles.css" asp-append-version="true" />
 </head>
 <body>
+    @if (logueado)
+    {
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom mb-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-primary" asp-controller="Home" asp-action="Index">
+                     TechFix Manager
+                </a>
+                <div class="d-flex align-items-center">
+                    <span class="text-muted me-3">
+                        Hola, @nombreUsuario
+                        <span class="badge bg-warning text-dark">@rol</span>
+                    </span>
+                    <form asp-controller="Cuenta" asp-action="Logout" method="post">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">Cerrar sesión</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    }
+
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()

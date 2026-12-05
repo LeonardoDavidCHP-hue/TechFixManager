@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using TechFixManager.Filters;
+using Microsoft.AspNetCore.Mvc;
 using TechFixManager.Data;
 using TechFixManager.Models;
 using System.Linq;
 
 namespace TechFixManager.Controllers
 {
+    [AutorizarRol(Roles.Administrador)]
     public class ClientesController : Controller
     {
         private readonly ApplicationDbContext _context;
