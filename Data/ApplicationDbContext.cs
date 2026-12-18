@@ -14,6 +14,7 @@ namespace TechFixManager.Data
         public DbSet<Equipo> Equipos { get; set; }
         public DbSet<Reparacion> Reparaciones { get; set; }
         public DbSet<OrdenServicio> OrdenesServicio { get; set; }
+        public DbSet<Usuario> Usuarios { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

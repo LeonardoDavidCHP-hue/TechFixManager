@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using TechFixManager.Filters;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System.Linq;
@@ -7,6 +8,7 @@ using TechFixManager.Models;
 
 namespace TechFixManager.Controllers
 {
+    [AutorizarRol(Roles.Administrador)]
     public class EquiposController : Controller
     {
         private readonly ApplicationDbContext _context;

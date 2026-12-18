@@ -1,10 +1,12 @@
 
+using TechFixManager.Filters;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using TechFixManager.Data;
 using TechFixManager.Models;
 
+[AutorizarRol(Roles.Administrador, Roles.Tecnico)]
 public class OrdenesServiciosController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -14,7 +16,6 @@ public class OrdenesServiciosController : Controller
         _context = context;
     }
 
-    // GET: ORDENSERVICIOS
     public async Task<IActionResult> Index()
     {
         var ordenes = await _context.OrdenesServicio
@@ -24,7 +25,6 @@ public class OrdenesServiciosController : Controller
         return View(ordenes);
     }
 
-    // GET: ORDENSERVICIOS/Details/5
     public async Task<IActionResult> Details(int? idordenservicio)
     {
         if (idordenservicio == null)
@@ -42,16 +42,12 @@ public class OrdenesServiciosController : Controller
         return View(ordenservicio);
     }
 
-    // GET: OrdenesServicios/Create
     public IActionResult Create()
     {
         ViewData["IdEquipo"] = new SelectList(_context.Equipos, "IdEquipo", "Modelo");
         return View();
     }
 
-    // POST: ORDENSERVICIOS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("IdOrdenServicio,IdEquipo,Equipo,FechaRecepcion,ProblemaReportado,Estado,Prioridad,Observaciones")] OrdenServicio ordenservicio)
@@ -73,7 +69,6 @@ public class OrdenesServiciosController : Controller
         return View(ordenservicio);
     }
 
-    // GET: ORDENSERVICIOS/Edit/5
     public async Task<IActionResult> Edit(int? idordenservicio)
     {
         if (idordenservicio == null)
@@ -89,9 +84,6 @@ public class OrdenesServiciosController : Controller
         return View(ordenservicio);
     }
 
-    // POST: ORDENSERVICIOS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int? idordenservicio, [Bind("IdOrdenServicio,IdEquipo,Equipo,FechaRecepcion,ProblemaReportado,Estado,Prioridad,Observaciones")] OrdenServicio ordenservicio)
@@ -124,7 +116,6 @@ public class OrdenesServiciosController : Controller
         return View(ordenservicio);
     }
 
-    // GET: ORDENSERVICIOS/Delete/5
     public async Task<IActionResult> Delete(int? idordenservicio)
     {
         if (idordenservicio == null)
@@ -142,7 +133,6 @@ public class OrdenesServiciosController : Controller
         return View(ordenservicio);
     }
 
-    // POST: ORDENSERVICIOS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? idordenservicio)
