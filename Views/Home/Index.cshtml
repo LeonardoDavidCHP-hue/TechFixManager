@@ -1,7 +1,9 @@
 ﻿@using TechFixManager.Models
 @{
     ViewData["Title"] = "TechFix Manager";
-    bool esAdmin = Context.Session.GetString("rol") == Roles.Administrador;
+    string? rol = Context.Session.GetString("rol");
+    bool esAdmin = rol == Roles.Administrador;
+    bool esTecnico = rol == Roles.Tecnico;
 }
 
 <div class="text-center mt-5">
@@ -39,29 +41,44 @@
             </div>
         }
 
-        <div class="col-md-3">
-            <div class="card shadow h-100">
-                <div class="card-body d-flex flex-column">
-                    <h3 style="font-size: 1.65rem;">📋 Órdenes de Servicio</h3>
-                    <p>Registrar y gestionar el ingreso de equipos al servicio técnico.</p>
-                    <div class="mt-auto">
-                        <a asp-controller="OrdenesServicios" asp-action="Index" class="btn btn-warning">Ir a Órdenes</a>
+        @if (esAdmin || esTecnico)
+        {
+            <div class="col-md-3">
+                <div class="card shadow h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h3 style="font-size: 1.65rem;">📋 Órdenes de Servicio</h3>
+                        <p>Registrar y gestionar el ingreso de equipos al servicio técnico.</p>
+                        <div class="mt-auto">
+                            <a asp-controller="OrdenesServicios" asp-action="Index" class="btn btn-warning">Ir a Órdenes</a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="col-md-3">
-            <div class="card shadow h-100">
-                <div class="card-body d-flex flex-column">
-                    <h3>🔧 Reparaciones</h3>
-                    <p>Gestionar diagnóstico, reparación, costos y estado.</p>
-                    <div class="mt-auto">
-                        <a asp-controller="Reparaciones" asp-action="Index" class="btn btn-danger">Ir a Reparaciones</a>
+            <div class="col-md-3">
+                <div class="card shadow h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h3>🔧 Reparaciones</h3>
+                        <p>Gestionar diagnóstico, reparación, costos y estado.</p>
+                        <div class="mt-auto">
+                            <a asp-controller="Reparaciones" asp-action="Index" class="btn btn-danger">Ir a Reparaciones</a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+
+            <div class="col-md-3">
+                <div class="card shadow h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h3>📊 Reportes</h3>
+                        <p>Historial, estados e ingresos del taller.</p>
+                        <div class="mt-auto">
+                            <a asp-controller="Reportes" asp-action="Index" class="btn btn-dark">Ir a Reportes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
 
     </div>
 </div>
