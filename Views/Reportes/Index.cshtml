@@ -1,0 +1,148 @@
+﻿@model TechFixManager.Models.ReporteViewModel
+
+@{
+    ViewData["Title"] = "Reportes";
+}
+
+<div class="container mt-4">
+    <h1>Reportes del Taller</h1>
+
+    <div class="mb-3">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Volver al Inicio</a>
+    </div>
+
+    <form method="get" class="row g-2 align-items-end mb-4">
+        <div class="col-md-3">
+            <label class="form-label">Desde</label>
+            <input type="date" name="desde" class="form-control"
+                   value="@(Model.Desde?.ToString("yyyy-MM-dd"))" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Hasta</label>
+            <input type="date" name="hasta" class="form-control"
+                   value="@(Model.Hasta?.ToString("yyyy-MM-dd"))" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Estado</label>
+            <select name="estado" class="form-select">
+                <option value="">Todos</option>
+                @foreach (var e in Model.EstadosDisponibles)
+                {
+                    <option value="@e" selected="@(e == Model.Estado)">@e</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Limpiar</a>
+        </div>
+    </form>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Reparaciones</h6>
+                    <h2>@Model.TotalReparaciones</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Órdenes de servicio (total)</h6>
+                    <h2>@Model.TotalOrdenes</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Ingresos acumulados (entregadas)</h6>
+                    <h2>S/ @Model.IngresosAcumulados.ToString("N2")</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Pendiente de cobro</h6>
+                    <h2>S/ @Model.PendienteDeCobro.ToString("N2")</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h4>Reparaciones por estado</h4>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr><th>Estado</th><th>Cantidad</th><th>Costo total</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.ReparacionesPorEstado)
+                    {
+                        <tr>
+                            <td>@item.Estado</td>
+                            <td>@item.Cantidad</td>
+                            <td>S/ @item.Total.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-6">
+            <h4>Órdenes de servicio por estado</h4>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr><th>Estado</th><th>Cantidad</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrdenesPorEstado)
+                    {
+                        <tr>
+                            <td>@item.Estado</td>
+                            <td>@item.Cantidad</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <h4>Historial de reparaciones</h4>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Equipo</th>
+                <th>Diagnóstico</th>
+                <th>Estado</th>
+                <th>Costo</th>
+                <th>Ingreso</th>
+                <th>Entrega</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Historial)
+            {
+                <tr>
+                    <td>@r.IdReparacion</td>
+                    <td>@r.Equipo?.Cliente?.Nombres @r.Equipo?.Cliente?.Apellidos</td>
+                    <td>@r.Equipo?.Marca @r.Equipo?.Modelo</td>
+                    <td>@r.Diagnostico</td>
+                    <td>@r.Estado</td>
+                    <td>S/ @r.Costo.ToString("N2")</td>
+                    <td>@r.FechaIngreso.ToString("dd/MM/yyyy")</td>
+                    <td>@(r.FechaEntrega.HasValue ? r.FechaEntrega.Value.ToString("dd/MM/yyyy") : "—")</td>
+                </tr>
+            }
+            @if (!Model.Historial.Any())
+            {
+                <tr><td colspan="8" class="text-center">No hay reparaciones para los filtros elegidos.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
