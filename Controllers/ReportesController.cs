@@ -47,8 +47,10 @@ namespace TechFixManager.Controllers
                 .OrderBy(e => e)
                 .ToListAsync();
 
+            var estadosCerrados = new[] { "Entregado", "Finalizado" };
+
             bool EsEntregada(Reparacion r) =>
-                string.Equals(r.Estado, "Entregado", StringComparison.OrdinalIgnoreCase);
+                estadosCerrados.Contains(r.Estado, StringComparer.OrdinalIgnoreCase);
 
             var modelo = new ReporteViewModel
             {
